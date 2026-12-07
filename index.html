@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nourin ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#ffd1dc,#ff9ebd);
+ font-family:Arial,sans-serif;text-align:center;
+ color:#a32355;padding:15px;
+}
+.card{
+ width:100%;max-width:390px;background:#fff;
+ padding:30px 20px;border-radius:25px;
+ box-shadow:0 10px 35px #b34c7050;
+}
+.heart{font-size:65px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+h1{font-size:28px}
+p{line-height:1.6}
+button{
+ border:0;border-radius:30px;padding:13px 25px;
+ margin:10px 5px;font-size:17px;cursor:pointer;
+}
+#yes{background:#ff3976;color:white;transition:.3s}
+#no{background:#555;color:white}
+#result{display:none}
+video{width:100%;border-radius:15px;margin-top:15px}
+#musicBtn{background:#ffe0eb;color:#a32355}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="heart">❤️</div>
+
+ <div id="question">
+  <h1>Nourin, Do You Love Me?</h1>
+  <p>I have a little question for you... 🥺</p>
+  <button id="yes" onclick="sayYes()">YES ❤️</button>
+  <button id="no" onclick="sayNo()">NO 💔</button>
+  <p id="message"></p>
+ </div>
+
+ <div id="result">
+  <h1>Congratulations! 🎉</h1>
+  <h2>Nourin, You Made My Day! ❤️</h2>
+  <p>Thank you for making this moment special. 💕</p>
+  <video controls playsinline>
+   <source src="love-video.mp4" type="video/mp4">
+  </video>
+  <h3>With love, Ashiqur ❤️</h3>
+ </div>
+
+ <audio id="music" src="music.mp3" loop></audio>
+ <button id="musicBtn" onclick="toggleMusic()">
+ 🎵 Play Music
+ </button>
+</div>
+
+<script>
+let size=1;
+
+function sayYes(){
+ document.getElementById("question").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("music").play().catch(()=>{});
+}
+
+function sayNo(){
+ size=Math.min(size+0.2,2.5);
+ document.getElementById("yes").style.transform=
+ "scale("+size+")";
+ document.getElementById("message").innerText=
+ "No problem, Nourin! 😊 You can choose YES if you want. ❤️";
+}
+
+function toggleMusic(){
+ let m=document.getElementById("music");
+ let b=document.getElementById("musicBtn");
+ if(m.paused){
+  m.play().then(()=>b.innerText="⏸ Pause Music")
+  .catch(()=>b.innerText="Music unavailable");
+ }else{
+  m.pause();
+  b.innerText="🎵 Play Music";
+ }
+}
+</script>
+</body>
+</html>
